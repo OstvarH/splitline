@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>splitline: where a real estate commission goes</title>
+<meta name="description" content="Change a deal and watch every dollar of the commission find its owner, with the working and a balanced journal entry.">
+<style>
+:root { --ink: #2a1a33; --soft: #6b5c74; --line: #ddd3e2; --bg: #fff; --tint: #f6f1f8; --ava: #d9822b; --ben: #2f7fa8; --office: #5b2a73; --ref: #8a8f3c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Corbel, "Gill Sans", "Segoe UI", sans-serif; font-variant-numeric: lining-nums tabular-nums; }
+main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
+h1 { font-size: 36px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
+.intro { max-width: 70ch; margin: 0 0 24px; color: var(--soft); font-size: 17px; }
+.top { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 36px; align-items: start; }
+form { background: var(--tint); padding: 18px; display: grid; gap: 14px; }
+label { display: block; }
+label span { float: right; font-weight: 700; }
+input[type="range"] { display: block; width: 100%; accent-color: var(--office); margin: 4px 0 0; }
+.check { display: flex; gap: 8px; align-items: center; }
+.check input { width: 18px; height: 18px; accent-color: var(--office); }
+#flow { display: block; width: 100%; }
+#flow text { font-size: 16px; fill: var(--ink); }
+#flow .money { font-weight: 700; }
+#flow .band { opacity: .38; }
+#flow .band:hover { opacity: .62; }
+.under { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
+ol { margin: 0; padding-left: 20px; }
+li { margin-bottom: 4px; }
+.who { border-top: 4px solid var(--c); padding-top: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
+.journal { margin-top: 36px; max-width: 760px; }
+:focus-visible { outline: 3px solid var(--ava); outline-offset: 2px; }
+footer { margin-top: 28px; color: var(--soft); }
+a { color: var(--office); }
+@media (max-width: 860px) { main { padding: 20px 14px; } h1 { font-size: 28px; } .top, .under { grid-template-columns: minmax(0, 1fr); gap: 24px; } #flow text { font-size: 17px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Where does the commission go?</h1>
+<p class="intro">Two agents close a sale together. Change the deal and follow the money: the referral comes off the top, each agent shares with the office up to a yearly cap, and fees come out last. Nothing is lost to rounding.</p>
+<div class="top">
+<form id="deal">
+<label>Sale price <span id="o-price"></span><input type="range" id="price" min="200000" max="3000000" step="10000" value="860000"></label>
+<label>Commission rate <span id="o-rate"></span><input type="range" id="rate" min="50" max="600" step="25" value="250"></label>
+<label>Referral to another office <span id="o-ref"></span><input type="range" id="ref" min="0" max="4000" step="100" value="1500"></label>
+<label>Ava's part of the deal <span id="o-share"></span><input type="range" id="share" min="10" max="90" step="5" value="60"></label>
+<label>Ava keeps <span id="o-ava"></span><input type="range" id="ava" min="5000" max="10000" step="100" value="8000"></label>
+<label>Ben keeps <span id="o-ben"></span><input type="range" id="ben" min="5000" max="10000" step="100" value="7000"></label>
+<label>Left under Ava's yearly cap <span id="o-room"></span><input type="range" id="room" min="0" max="20000" step="100" value="1200"></label>
+<label class="check"><input type="checkbox" id="fees" checked> Desk fee of 250.00 each</label>
+</form>
+<svg id="flow" role="img" aria-labelledby="flow-title"><title id="flow-title">The flow of the commission</title></svg>
+</div>
+<div class="under" id="steps"></div>
+<section class="journal"><h2>The journal entry</h2><table><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody id="lines"></tbody><tfoot id="totals"></tfoot></table></section>
+<footer>Sales tax is 13% and is left out of the picture above, but it is in the working and the journal. An example of the method, not tax advice. <a href="https://github.com/OstvarH/splitline">Source and tests on GitHub</a></footer>
+</main>
+<script type="module" src="js/web/app.js"></script>
+</body>
+</html>
